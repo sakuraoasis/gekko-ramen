@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), "Noto Sans JP", system-ui, sans-serif;
+
+  /* Warm cream light theme */
+  --color-cream-50: #faf7f2;
+  --color-cream-100: #f5efe6;
+  --color-cream-200: #ece0cf;
+  --color-cream-300: #d9c8b0;
+
+  /* Deep ink */
+  --color-ink-950: #110f0c;
+  --color-ink-900: #1e1a15;
+  --color-ink-800: #2e2820;
+  --color-ink-700: #46402f;  /* unused but available */
+  --color-ink-500: #7a7060;
+  --color-ink-400: #9a8f7e;
+  --color-ink-300: #bfb5a5;
+
+  /* Crimson accent */
+  --color-crimson-900: #5c0f0f;
+  --color-crimson-800: #7a1414;
+  --color-crimson-700: #9b2020;
+  --color-crimson-600: #b32424;
+  --color-crimson-100: #f9ecec;
+
+  /* Halal green */
+  --color-halal-700: #1a5c38;
+  --color-halal-600: #1a7a4a;
+  --color-halal-100: #e8f5ee;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html { scroll-behavior: smooth; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0.02em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Scroll reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero entrance animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up   { animation: fade-up 0.7s ease forwards; }
+.animate-fade-up-1 { animation: fade-up 0.7s 0.15s ease both; }
+.animate-fade-up-2 { animation: fade-up 0.7s 0.30s ease both; }
+.animate-fade-up-3 { animation: fade-up 0.7s 0.45s ease both; }
+
+/* Crimson rule */
+.crimson-rule {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-crimson-700);
+}
+
+/* Halal mark — refined typographic treatment, no background boxes */
+.halal-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-halal-700);
+  font-weight: 500;
+}
+
+.halal-mark::before,
+.halal-mark::after {
+  content: '';
+  flex-shrink: 0;
+  width: 18px;
+  height: 1px;
+  background-color: var(--color-halal-600);
+  opacity: 0.5;
 }
