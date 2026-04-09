@@ -61,9 +61,18 @@ export default function MenuPage() {
           <p className="text-ink-400 text-xs max-w-md mx-auto leading-relaxed mb-8">
             {tr(menuPage.intro)}
           </p>
-          {/* Halal mark — inline, typographic */}
-          <div className="flex justify-center">
-            <span className="halal-mark">{tr(menuPage.halalNotice)}</span>
+          {/* Halal bar — prominent, full-width */}
+          <div className="mt-2 py-5 border-y border-halal-600/20 bg-halal-100/40">
+            <div className="flex items-center justify-center gap-4 mb-2">
+              <div className="h-px w-10 bg-halal-600/40" />
+              <p className="text-[11px] tracking-[0.25em] uppercase text-halal-700 font-medium">
+                {tr(menuPage.halalNotice)}
+              </p>
+              <div className="h-px w-10 bg-halal-600/40" />
+            </div>
+            <p className="text-xs text-halal-700/70 leading-relaxed max-w-xl mx-auto">
+              {tr(menuPage.halalBanner)}
+            </p>
           </div>
         </ScrollReveal>
       </div>

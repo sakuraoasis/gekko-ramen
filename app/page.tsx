@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
-import { home, nav } from "@/lib/i18n";
+import { home, nav, type Lang } from "@/lib/i18n";
 
 const bowls = [
   {
@@ -48,11 +48,15 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/50 to-ink-950/30" />
 
         <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-20 md:pb-0">
-          {/* Halal mark in hero — typographic, no box */}
-          <p className="animate-fade-up text-[10px] tracking-[0.3em] uppercase text-halal-600 mb-5">
-            {tr(nav.halalBadge)} &nbsp;&middot;&nbsp; Independent Body
-          </p>
-          <p className="animate-fade-up text-xs tracking-[0.25em] uppercase text-cream-50/50 mb-4">
+          {/* Halal mark in hero — prominent typographic treatment */}
+          <div className="animate-fade-up flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-halal-600/60 flex-shrink-0" />
+            <p className="text-xs tracking-[0.28em] uppercase text-halal-500 font-medium whitespace-nowrap">
+              {tr(nav.halalBadge)} &nbsp;&middot;&nbsp; Independent Body
+            </p>
+            <div className="h-px w-8 bg-halal-600/60 flex-shrink-0" />
+          </div>
+          <p className="animate-fade-up text-[10px] tracking-[0.2em] uppercase text-cream-50/40 mb-4">
             {tr(home.heroTag)}
           </p>
           <h1 className="animate-fade-up-1 font-serif text-6xl sm:text-8xl md:text-9xl text-cream-50 tracking-widest leading-none mb-2">
@@ -105,7 +109,7 @@ export default function Home() {
 
       {/* ── Halal commitment ── */}
       <section className="py-24 px-6">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto text-center">
           <ScrollReveal>
             <div className="crimson-rule mx-auto mb-8" />
             <p className="text-[10px] tracking-[0.25em] uppercase text-crimson-700 mb-5">
@@ -114,11 +118,11 @@ export default function Home() {
             <h2 className="font-serif text-4xl md:text-5xl text-ink-900 leading-tight mb-7">
               {tr(home.halalHeading)}
             </h2>
-            <p className="text-ink-500 leading-relaxed text-sm mb-10">
+            <p className="text-ink-500 leading-relaxed text-sm mb-10 max-w-2xl mx-auto">
               {tr(home.halalBody)}
             </p>
             {/* Refined halal mark — flanked lines + text */}
-            <div className="flex items-center justify-center gap-5">
+            <div className="flex items-center justify-center gap-5 mb-14">
               <div className="flex-1 max-w-[60px] h-px bg-halal-600/30" />
               <p className="text-[10px] tracking-[0.22em] uppercase text-halal-700 font-medium">
                 {tr(home.halalSub)}
@@ -126,6 +130,26 @@ export default function Home() {
               <div className="flex-1 max-w-[60px] h-px bg-halal-600/30" />
             </div>
           </ScrollReveal>
+
+          {/* 4-promise grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {([
+              { title: home.halP1T, body: home.halP1B },
+              { title: home.halP2T, body: home.halP2B },
+              { title: home.halP3T, body: home.halP3B },
+              { title: home.halP4T, body: home.halP4B },
+            ] as { title: Record<Lang, string>; body: Record<Lang, string> }[]).map((p) => (
+              <ScrollReveal key={p.title.en} delay={80}>
+                <div className="text-center">
+                  <div className="w-8 h-px bg-halal-600/40 mx-auto mb-4" />
+                  <p className="text-[10px] tracking-[0.2em] uppercase text-halal-700 font-medium mb-2">
+                    {tr(p.title)}
+                  </p>
+                  <p className="text-xs text-ink-400 leading-relaxed">{tr(p.body)}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
 
