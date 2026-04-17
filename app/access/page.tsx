@@ -1,6 +1,7 @@
 "use client";
 
 import ScrollReveal from "@/components/ScrollReveal";
+import { HalalMark } from "@/components/HalalMark";
 import { useLanguage } from "@/context/LanguageContext";
 import { accessPage } from "@/lib/i18n";
 
@@ -108,7 +109,9 @@ export default function AccessPage() {
         {/* Halal area note */}
         <ScrollReveal>
           <div className="border-t border-cream-200 pt-10 text-center">
-            <p className="text-[10px] tracking-[0.22em] uppercase text-halal-700 mb-3">{tr(accessPage.halalNote)}</p>
+            <div className="flex justify-center mb-3">
+              <HalalMark label={tr(accessPage.halalNote)} />
+            </div>
             <p className="text-xs text-ink-400 leading-relaxed max-w-xl mx-auto">{tr(accessPage.halalNoteBody)}</p>
           </div>
         </ScrollReveal>

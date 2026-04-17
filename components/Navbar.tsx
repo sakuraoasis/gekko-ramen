@@ -22,6 +22,21 @@ export default function Navbar() {
 
   useEffect(() => { setMenuOpen(false); setLangOpen(false); }, [pathname]);
 
+  // Prevent body scroll when mobile menu is open (iOS Safari fix)
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  // Escape key closes menu and language dropdown
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setMenuOpen(false); setLangOpen(false); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const solid = scrolled || !isHome;
   const textBase = solid ? "text-ink-500 hover:text-ink-900" : "text-cream-50/70 hover:text-cream-50";
   const textActive = "text-crimson-700";
@@ -110,7 +125,8 @@ export default function Navbar() {
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Open menu"
-          className="md:hidden flex flex-col gap-1.5 p-2"
+          aria-expanded={menuOpen}
+          className="md:hidden flex flex-col gap-1.5 p-3 touch-manipulation"
         >
           {[0, 1, 2].map((i) => (
             <span

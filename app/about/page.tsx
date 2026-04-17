@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
+import { HalalMark } from "@/components/HalalMark";
 import { useLanguage } from "@/context/LanguageContext";
 import { aboutPage } from "@/lib/i18n";
 
@@ -58,9 +59,8 @@ export default function AboutPage() {
                 <p>{tr(aboutPage.halalP1)}</p>
                 <p>{tr(aboutPage.halalP2)}</p>
               </div>
-              <div className="mt-8 flex items-center gap-5">
-                <div className="w-10 h-px bg-halal-600/40" />
-                <p className="text-[10px] tracking-[0.22em] uppercase text-halal-600">Halal Certified · Independent Body</p>
+              <div className="mt-8">
+                <HalalMark label="Halal Certified · Independent Body" />
               </div>
             </div>
           </ScrollReveal>
